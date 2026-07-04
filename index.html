@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruggero Cadamuro — Embedded Systems & Automation</title>
+<meta name="description" content="Portfolio of Ruggero Cadamuro — Embedded Systems Developer, IoT Specialist, FPV Pilot. Based in Udine, Italy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<!-- ── CURSOR ── -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- ── CANVAS PARTICLES ── -->
+<canvas id="particles"></canvas>
+
+<!-- ── LOADER ── -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">RC</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <span class="loader-text">Initializing...</span>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-bracket">&lt;</span>RC<span class="logo-bracket">/&gt;</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about" class="nav-link" data-section="about" data-i18n="nav_about">Chi Sono</a>
+      <a href="#skills" class="nav-link" data-section="skills" data-i18n="nav_skills">Skills</a>
+      <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav_projects">Progetti</a>
+      <a href="#awards" class="nav-link" data-section="awards" data-i18n="nav_awards">Premi</a>
+      <a href="#fpv" class="nav-link" data-section="fpv" data-i18n="nav_fpv">FPV</a>
+      <a href="#certifications" class="nav-link" data-section="certifications" data-i18n="nav_certs">Certs</a>
+      <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav_contact">Contatti</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Language Selector -->
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn" aria-label="Select language">
+          <span class="lang-flag" id="langFlag">🇮🇹</span>
+          <span class="lang-code" id="langCode">IT</span>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active" data-lang="it" data-flag="🇮🇹">🇮🇹 Italiano</button>
+          <button class="lang-option" data-lang="en" data-flag="🇬🇧">🇬🇧 English</button>
+          <button class="lang-option" data-lang="es" data-flag="🇪🇸">🇪🇸 Español</button>
+          <button class="lang-option" data-lang="de" data-flag="🇩🇪">🇩🇪 Deutsch</button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link" data-i18n="nav_about">Chi Sono</a>
+  <a href="#skills" class="mobile-link" data-i18n="nav_skills">Skills</a>
+  <a href="#projects" class="mobile-link" data-i18n="nav_projects">Progetti</a>
+  <a href="#awards" class="mobile-link" data-i18n="nav_awards">Premi</a>
+  <a href="#fpv" class="mobile-link" data-i18n="nav_fpv">FPV</a>
+  <a href="#certifications" class="mobile-link" data-i18n="nav_certs">Certificazioni</a>
+  <a href="#contact" class="mobile-link" data-i18n="nav_contact">Contatti</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge reveal-up">
+      <span class="badge-dot"></span>
+      <span data-i18n="hero_badge">Aperto a Nuove Opportunità</span>
+    </div>
+    <h1 class="hero-name reveal-up">
+      Ruggero<br><span class="gradient-text">Cadamuro</span>
+    </h1>
+    <div class="hero-typed reveal-up">
+      <span class="typed-prefix">$ </span>
+      <span id="typed"></span>
+      <span class="typed-cursor">|</span>
+    </div>
+    <p class="hero-desc reveal-up" data-i18n="hero_desc">
+      Costruisco ponti tra hardware e software da Udine, Italia.
+      Sistemi embedded, IoT, automazione industriale e ingegneria FPV.
+    </p>
+    <div class="hero-cta reveal-up">
+      <a href="#projects" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span data-i18n="hero_cta_projects">Vedi Progetti</span>
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span data-i18n="hero_cta_contact">Contattami</span>
+      </a>
+    </div>
+    <div class="hero-stats reveal-up">
+      <div class="stat">
+        <span class="stat-num" data-count="21">0</span>
+        <span class="stat-label" data-i18n="stat_repos">GitHub Repos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-count="4">0</span>
+        <span class="stat-label" data-i18n="stat_awards">Premi Int'l</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-count="10">0</span>
+        <span class="stat-label" data-i18n="stat_certs">Certificazioni</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-i18n="scroll">Scorri</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-tag" data-i18n="about_tag">01 / Chi Sono</span>
+      <h2 class="section-title" data-i18n="about_title">Chi Sono</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal-left">
+        <div class="about-avatar">
+          <div class="avatar-ring"></div>
+          <div class="avatar-inner">RC</div>
+        </div>
+        <div class="about-info">
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Udine, Italy
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+            +39 375 113 8323
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-i18n="about_status">Diplomato — 2025</span>
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <a href="https://cadamuroinstitute.it" target="_blank">cadamuroinstitute.it</a>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <p data-i18n="about_p1">
+          Mi sono diplomato come <strong>Perito in Automazione</strong> all'<strong>ISIS Arturo Malignani, Udine</strong>. Il mio focus è all'intersezione tra automazione industriale, robotica e sistemi embedded. A settembre inizio <strong>Ingegneria Elettronica</strong> all'<strong>Università degli Studi di Udine</strong>.
+        </p>
+        <p data-i18n="about_p2">
+          Come <strong>Sviluppatore di Sistemi Embedded</strong> e <strong>Specialista IoT</strong>,
+          sviluppo firmware per microcontrollori (ESP32, Arduino) in <strong>C/C++</strong>,
+          implemento <strong>Filtri di Kalman</strong> e gestisco protocolli di comunicazione
+          (UART, I2C, SPI) per motor controller come VESC.
+          Programmo anche <strong>PLC Siemens</strong> con <strong>KOP / LAD</strong>.
+        </p>
+        <p data-i18n="about_p3">
+          Pilota FPV professionale — <strong>Licenza EASA A1/A3</strong>.
+          Progetto, costruisco e metto a punto droni custom per volo long-range e freestyle.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">IoT</span>
+          <span class="tag">Robotics</span>
+          <span class="tag">Industrial Automation</span>
+          <span class="tag">FPV Drones</span>
+          <span class="tag">Scientific Research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-tag" data-i18n="skills_tag">02 / Competenze</span>
+      <h2 class="section-title" data-i18n="skills_title">Linguaggi & Strumenti</h2>
+    </div>
+    <div class="skills-categories">
+      <div class="skill-category reveal-up" style="--delay:0.1s">
+        <h3 class="skill-cat-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span data-i18n="skills_cat_prog">Programmazione</span>
+        </h3>
+        <div class="skills-grid">
+          <div class="skill-chip" data-level="95">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C">
+            <span>C</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="90">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++">
+            <span>C++</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="75">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python">
+            <span>Python</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="70">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" alt="Kotlin">
+            <span>Kotlin</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-category reveal-up" style="--delay:0.2s">
+        <h3 class="skill-cat-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-i18n="skills_cat_hw">Hardware & Embedded</span>
+        </h3>
+        <div class="skills-grid">
+          <div class="skill-chip" data-level="95">
+            <img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="Arduino">
+            <span>Arduino/ESP32</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="85">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens">
+            <span>Siemens PLC</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="80">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Qt_logo_2016.svg" alt="Qt">
+            <span>Qt Framework</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="88">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux">
+            <span>Linux</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-category reveal-up" style="--delay:0.3s">
+        <h3 class="skill-cat-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          <span data-i18n="skills_cat_proto">Protocolli & Comunicazione</span>
+        </h3>
+        <div class="skills-grid">
+          <div class="skill-chip" data-level="90">
+            <span class="chip-icon">⚡</span>
+            <span>UART / I2C / SPI</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="85">
+            <span class="chip-icon">📡</span>
+            <span>BLE / ELRS 2.4GHz</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="80">
+            <span class="chip-icon">🔧</span>
+            <span>VESC Protocol</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+          </div>
+          <div class="skill-chip" data-level="75">
+            <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git">
+            <span>Git / GitHub</span>
+            <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-tag" data-i18n="projects_tag">03 / Progetti</span>
+      <h2 class="section-title" data-i18n="projects_title">Lavori in Evidenza</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal-up" style="--delay:0.1s">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/RuggeroCadamuroITA/VescNavigatorEsp32" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-title">VescNavigator ESP32</h3>
+        <p class="project-desc" data-i18n="proj1_desc">Firmware ESP32-S3 per HUD di e-bike con VESC. Comunicazione BLE + telemetria VESC = display di navigazione in tempo reale con integrazione Google Maps.</p>
+        <div class="project-tags">
+          <span class="ptag">C++</span>
+          <span class="ptag">ESP32-S3</span>
+          <span class="ptag">BLE</span>
+          <span class="ptag">VESC</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <a href="https://github.com/RuggeroCadamuroITA/VescNavigatorEsp32" target="_blank" class="project-cta" data-i18n="view_code">Vedi Codice →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal-up" style="--delay:0.2s">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/RuggeroCadamuroITA/VescNavigatorAndroid" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-title">VescNavigator Android</h3>
+        <p class="project-desc" data-i18n="proj2_desc">HUD smart per veicoli VESC: navigazione Google Maps e telemetria in tempo reale su Android via BLE. App companion completa per il controllo dell'e-bike.</p>
+        <div class="project-tags">
+          <span class="ptag">Kotlin</span>
+          <span class="ptag">Android</span>
+          <span class="ptag">BLE</span>
+          <span class="ptag">Google Maps</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-lang"><span class="lang-dot" style="background:#A97BFF"></span>Kotlin</span>
+          <a href="https://github.com/RuggeroCadamuroITA/VescNavigatorAndroid" target="_blank" class="project-cta" data-i18n="view_code">Vedi Codice →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal-up" style="--delay:0.3s">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/RuggeroCadamuroITA/VESC_ESP_BLEandUART" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-title">VESC ESP BLE & UART</h3>
+        <p class="project-desc" data-i18n="proj3_desc">Libreria pubblica per la comunicazione tra schede ESP/Arduino via UART con HardwareSerial + comunicazione BLE usando ESP32 C3 come adattatore.</p>
+        <div class="project-tags">
+          <span class="ptag">C</span>
+          <span class="ptag">ESP32</span>
+          <span class="ptag">UART</span>
+          <span class="ptag">BLE</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-lang"><span class="lang-dot" style="background:#555555"></span>C</span>
+          <a href="https://github.com/RuggeroCadamuroITA/VESC_ESP_BLEandUART" target="_blank" class="project-cta" data-i18n="view_code">Vedi Codice →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal-up" style="--delay:0.4s">
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/RuggeroCadamuroITA/CrowPanel_ESP32_5.0-PlatformIO" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-title">CrowPanel ESP32 5.0"</h3>
+        <p class="project-desc" data-i18n="proj4_desc">Codice di esempio e configurazione PlatformIO per il display CrowPanel ESP32 S3 da 5.0 pollici. Include integrazione touch, grafica e periferiche.</p>
+        <div class="project-tags">
+          <span class="ptag">C++</span>
+          <span class="ptag">ESP32-S3</span>
+          <span class="ptag">PlatformIO</span>
+          <span class="ptag">Display</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <a href="https://github.com/RuggeroCadamuroITA/CrowPanel_ESP32_5.0-PlatformIO" target="_blank" class="project-cta" data-i18n="view_code">Vedi Codice →</a>
+        </div>
+      </div>
+
+      <!-- E-Bike Revolution highlight -->
+      <div class="project-card project-featured reveal-up" style="--delay:0.5s">
+        <div class="project-featured-badge">🏆 National Winner</div>
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/RuggeroCadamuroITA" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-title">E-BIKE REVOLUTION</h3>
+        <p class="project-desc" data-i18n="proj5_desc">Progetto di ricerca premiato sulla tecnologia sostenibile delle e-bike. Ha vinto il FAST Nazionale 2025 e ha rappresentato l'Italia all'International Greenwich Olympiad (IGO) a Londra.</p>
+        <div class="project-tags">
+          <span class="ptag">Research</span>
+          <span class="ptag">IoT</span>
+          <span class="ptag">Embedded</span>
+          <span class="ptag">FAST 2025</span>
+          <span class="ptag">IGO London</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-lang"><span class="lang-dot" style="background:#fbbf24"></span>Research</span>
+          <a href="https://github.com/RuggeroCadamuroITA" target="_blank" class="project-cta">GitHub Profile →</a>
+        </div>
+      </div>
+
+      <!-- Light Now highlight -->
+      <div class="project-card project-featured reveal-up" style="--delay:0.6s">
+        <div class="project-featured-badge">🇺🇸 ISEF Finalist</div>
+        <div class="project-header">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/RuggeroCadamuroITA" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-title">Light Now</h3>
+        <p class="project-desc" data-i18n="proj6_desc">Progetto di ricerca innovativo sull'illuminazione. Finalista al Regeneron ISEF 2024 (Los Angeles) e vincitore del Premio della Commissione Europea per l'eccellenza scientifica al FAST Milano.</p>
+        <div class="project-tags">
+          <span class="ptag">Research</span>
+          <span class="ptag">Innovation</span>
+          <span class="ptag">ISEF 2024</span>
+          <span class="ptag">EU Award</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-lang"><span class="lang-dot" style="background:#818cf8"></span>Research</span>
+          <a href="https://github.com/RuggeroCadamuroITA" target="_blank" class="project-cta">GitHub Profile →</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="projects-more reveal-up">
+      <a href="https://github.com/RuggeroCadamuroITA" target="_blank" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        <span data-i18n="view_all_repos">Vedi tutti i 21 Repository su GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── AWARDS ── -->
+<section id="awards" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-tag" data-i18n="awards_tag">04 / Premi</span>
+      <h2 class="section-title" data-i18n="awards_title">Premi Scientifici Internazionali</h2>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card reveal-up" style="--delay:0.1s">
+        <div class="award-year">2025</div>
+        <div class="award-body">
+          <div class="award-flag">🇬🇧</div>
+          <div class="award-info">
+            <h3>IGO London</h3>
+            <p data-i18n="award1_sub">International Greenwich Olympiad</p>
+            <span class="award-project">E-BIKE REVOLUTION</span>
+          </div>
+        </div>
+        <span class="award-badge badge-blue" data-i18n="award1_badge">Delegato Italiano</span>
+      </div>
+      <div class="award-card reveal-up" style="--delay:0.2s">
+        <div class="award-year">2025</div>
+        <div class="award-body">
+          <div class="award-flag">🥇</div>
+          <div class="award-info">
+            <h3>FAST Milan</h3>
+            <p data-i18n="award2_sub">Fiera Nazionale della Scienza</p>
+            <span class="award-project">E-BIKE REVOLUTION</span>
+          </div>
+        </div>
+        <span class="award-badge badge-gold" data-i18n="award2_badge">Vincitore Nazionale</span>
+      </div>
+      <div class="award-card reveal-up" style="--delay:0.3s">
+        <div class="award-year">2024</div>
+        <div class="award-body">
+          <div class="award-flag">🇺🇸</div>
+          <div class="award-info">
+            <h3>Regeneron ISEF</h3>
+            <p data-i18n="award3_sub">Los Angeles — La più grande fiera scientifica del mondo</p>
+            <span class="award-project">Light Now</span>
+          </div>
+        </div>
+        <span class="award-badge badge-purple" data-i18n="award3_badge">Finalista</span>
+      </div>
+      <div class="award-card reveal-up" style="--delay:0.4s">
+        <div class="award-year">2024</div>
+        <div class="award-body">
+          <div class="award-flag">🇪🇺</div>
+          <div class="award-info">
+            <h3>FAST Milan</h3>
+            <p data-i18n="award4_sub">Fiera Nazionale della Scienza</p>
+            <span class="award-project">Light Now</span>
+          </div>
+        </div>
+        <span class="award-badge badge-blue" data-i18n="award4_badge">Premio Commissione EU</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FPV ── -->
+<section id="fpv" class="section">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-tag" data-i18n="fpv_tag">05 / FPV</span>
+      <h2 class="section-title" data-i18n="fpv_title">Ingegneria FPV</h2>
+    </div>
+    <div class="fpv-grid">
+      <div class="fpv-info reveal-left">
+        <p class="fpv-desc" data-i18n="fpv_desc">
+          Pilota FPV professionale certificato <strong>EASA A1/A3</strong>, specializzato in
+          <strong>Long Range & Freestyle</strong>. Progetto, costruisco e metto a punto
+          droni da corsa 5" custom da zero — dalla selezione dei componenti al tuning PID.
+        </p>
+        <div class="fpv-highlights">
+          <div class="fpv-highlight">
+            <span class="fpv-hl-icon">📡</span>
+            <div>
+              <strong>ExpressLRS 2.4GHz</strong>
+              <span data-i18n="fpv_hl1">Collegamento di controllo a latenza ultra-bassa</span>
+            </div>
+          </div>
+          <div class="fpv-highlight">
+            <span class="fpv-hl-icon">🎮</span>
+            <div>
+              <strong>RadioMaster Pocket</strong>
+              <span data-i18n="fpv_hl2">Radio controller di precisione</span>
+            </div>
+          </div>
+          <div class="fpv-highlight">
+            <span class="fpv-hl-icon">📷</span>
+            <div>
+              <strong>Analog FPV System</strong>
+              <span data-i18n="fpv_hl3">1200TVL PAL + occhiali DMKR 008D PRO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fpv-specs reveal-right">
+        <h3 class="fpv-specs-title" data-i18n="fpv_specs_title">Specifiche Build Custom 5"</h3>
+        <div class="spec-table">
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_radio">Sistema Radio</span>
+            <span class="spec-val">RadioMaster Pocket — ELRS 2.4 GHz</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_fc">FC Stack</span>
+            <span class="spec-val">SoloGood F405 V2 BLS 60A</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_gyro">Giroscopio</span>
+            <span class="spec-val">ICM42688P</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_motors">Motori</span>
+            <span class="spec-val">2205 2300KV (3–4S)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_nav">Navigazione</span>
+            <span class="spec-val">HGLRC M100-5883 (M10 GPS + Compass)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_vtx">Video TX</span>
+            <span class="spec-val">VT5804 VTX</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_goggles">Occhiali</span>
+            <span class="spec-val">DMKR 008D PRO</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key" data-i18n="spec_license">Licenza</span>
+            <span class="spec-val">EASA A1/A3 Open Category</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certifications" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <span class="section-tag" data-i18n="certs_tag">06 / Certificazioni</span>
+      <h2 class="section-title" data-i18n="certs_title">Formazione & Certificazioni</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal-up" style="--delay:0.05s">
+        <div class="cert-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"></div>
+        <div class="cert-body">
+          <span class="cert-issuer">Microsoft</span>
+          <h4>Foundations of AI & Machine Learning</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.1s">
+        <div class="cert-logo" style="background:#1877F2;border-radius:8px;display:flex;align-items:center;justify-content:center;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Meta_Platforms_Inc._logo.svg/512px-Meta_Platforms_Inc._logo.svg.png" alt="Meta" style="filter:brightness(0) invert(1);"></div>
+        <div class="cert-body">
+          <span class="cert-issuer">Meta</span>
+          <h4>Android Mobile Application Development</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.15s">
+        <div class="cert-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" alt="Google Cloud"></div>
+        <div class="cert-body">
+          <span class="cert-issuer">Google Cloud</span>
+          <h4>Gen AI Beyond the Chatbot</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.2s">
+        <div class="cert-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google"></div>
+        <div class="cert-body">
+          <span class="cert-issuer">Google</span>
+          <h4>Foundations of Project Management</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.25s">
+        <div class="cert-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Cisco_logo.svg" alt="Cisco"></div>
+        <div class="cert-body">
+          <span class="cert-issuer">Cisco</span>
+          <h4>Introduction to Network Automation</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.3s">
+        <div class="cert-logo cert-text-logo" style="background:#003C6C;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;color:#FDC700;letter-spacing:0.5px;">UC<br>Santa Cruz</div>
+        <div class="cert-body">
+          <span class="cert-issuer">UC Santa Cruz</span>
+          <h4>C Programming Fundamentals</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.35s">
+        <div class="cert-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens"></div>
+        <div class="cert-body">
+          <span class="cert-issuer">Siemens</span>
+          <h4>PLC Programming (KOP/LAD)</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.4s">
+        <div class="cert-logo cert-emoji-logo">🤖</div>
+        <div class="cert-body">
+          <span class="cert-issuer">COMAU</span>
+          <h4>Robotics Certificate — Industrial Programming</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.45s">
+        <div class="cert-logo cert-emoji-logo">📐</div>
+        <div class="cert-body">
+          <span class="cert-issuer">Autodesk</span>
+          <h4>AutoCAD Certificate — 2D/3D Design</h4>
+        </div>
+      </div>
+      <div class="cert-card reveal-up" style="--delay:0.5s">
+        <div class="cert-logo cert-emoji-logo">🚁</div>
+        <div class="cert-body">
+          <span class="cert-issuer">EASA</span>
+          <h4>A1/A3 Drone License — Open Category</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header reveal-up" style="text-align:center; align-items:center;">
+      <span class="section-tag" data-i18n="contact_tag">07 / Contatti</span>
+      <h2 class="section-title" data-i18n="contact_title">Connettiamoci</h2>
+      <p class="contact-sub" data-i18n="contact_sub">Aperto a collaborazioni, progetti di ricerca e nuove opportunità.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal-left">
+        <h3 data-i18n="contact_card_title">Contattami</h3>
+        <a href="mailto:cadamuroruggero@cadamuroinstitute.it" class="contact-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          cadamuroruggero@cadamuroinstitute.it
+        </a>
+        <div class="contact-socials">
+          <a href="https://github.com/RuggeroCadamuroITA" target="_blank" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/ruggero-cadamuro-722b4539a/" target="_blank" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://wa.me/393751138323" target="_blank" class="social-btn social-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/cada.ruggiz/" target="_blank" class="social-btn social-instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+          <a href="https://orcid.org/0009-0005-0104-8596" target="_blank" class="social-btn social-orcid">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.484 3.872-3.722 0-2.016-1.284-3.722-3.828-3.722h-2.341z"/></svg>
+            ORCID
+          </a>
+        </div>
+      </div>
+      <div class="contact-map reveal-right">
+        <div class="map-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong data-i18n="contact_city">Udine, Italia</strong>
+            <span>Friuli-Venezia Giulia</span>
+            <span class="map-time" id="localTime"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-bracket">&lt;</span>RC<span class="logo-bracket">/&gt;</span>
+    </div>
+    <p data-i18n="footer_built">Progettato e sviluppato da <strong>Ruggero Cadamuro</strong> · Udine, Italia</p>
+    <p class="footer-copy">© <span id="year"></span> Cadamuro Institute. <span data-i18n="footer_rights">Tutti i diritti riservati.</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
